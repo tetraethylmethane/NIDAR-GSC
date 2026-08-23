@@ -48,5 +48,5 @@
   "devDependencies": {
     "prettier": "^2.0.5"
   },
-  "description": "Drikr NIDAR Ground Station - mission view for NIDAR 2026-27 Mission 1"
+  "description": "Drikr Ground Station - mission view for the RescueSwarm search-and-delivery mission"
 }

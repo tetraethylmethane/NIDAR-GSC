@@ -309,7 +309,7 @@ const Header = ({ Amode = "", setAmode = () => {} }) => {
 
 	return (
 		<NavContainer>
-			<Logo>Drikr NIDAR Ground Station</Logo>
+			<Logo>Drikr Ground Station</Logo>
 			<NavCenter>
 				<NavLinks>
 					<StyledLink href="/">Flight Data</StyledLink>

@@ -1,6 +1,6 @@
 {
-  "short_name": "Drikr NIDAR GCS",
-  "name": "Drikr NIDAR Ground Station",
+  "short_name": "Drikr GCS",
+  "name": "Drikr Ground Station",
   "icons": [
     {
       "src": "favicon.ico",
