@@ -12,20 +12,22 @@
  */
 import { useEffect, useRef, useState } from "react"
 import styled from "styled-components"
+import { darkest } from "theme/Colors"
 
 const Wall = styled.div`
 	display: grid;
 	grid-template-columns: repeat(${props => props.count}, 1fr);
-	gap: 0.4em;
+	gap: 0.6em;
 	width: 100%;
 `
 
 const Pane = styled.div`
 	position: relative;
-	background: #111;
+	background: #0A0B0D;
 	aspect-ratio: 4 / 3;
 	overflow: hidden;
-	border: 1px solid ${props => (props.live ? "#3a3" : "#633")};
+	border-radius: 8px;
+	border: 1px solid ${props => (props.live ? "rgba(47,191,113,0.55)" : darkest)};
 `
 
 const Tag = styled.div`

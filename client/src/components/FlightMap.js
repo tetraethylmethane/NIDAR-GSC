@@ -551,7 +551,9 @@ const FlightPlanMap = props => {
 				zoom={16.5}
 				zoomSnap={0.5}
 				wheelPxPerZoomLevel={120}
-				style={{ height: "100%" }}
+				/* rounded to match the mission panels; overflow hidden so the
+				 * tile layer is clipped to the same radius */
+				style={{ height: "100%", borderRadius: "8px", overflow: "hidden" }}
 			>
 				<TileLayer
 					attribution="Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community"

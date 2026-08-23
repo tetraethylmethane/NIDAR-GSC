@@ -23,21 +23,24 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import styled from "styled-components"
 import { getUrl } from "../backend"
+import { dark, darkest, grey } from "theme/Colors"
 
 const Panel = styled.div`
 	font-family: monospace;
-	background: #16161a;
-	border: 1px solid #333;
-	padding: 0.7em;
+	background: ${dark};
+	border: 1px solid ${darkest};
+	border-radius: 8px;
+	padding: 0.8em 0.9em;
 	display: flex;
 	flex-direction: column;
 	gap: 0.5em;
 `
 
 const Title = styled.div`
-	font-size: 0.75em;
-	letter-spacing: 0.08em;
-	color: #999;
+	font-size: 0.72em;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: ${grey};
 `
 
 const Banner = styled.div`

@@ -153,7 +153,7 @@ const FlightData = () => {
 			<div
 			style={{
 				display: "grid",
-				padding: "0 1rem",
+				padding: "1rem",
 				gridTemplateColumns: "minmax(20rem, 37rem) 1fr",
 				gridTemplateRows: "1fr auto",
 				gap: "1rem",

@@ -3,6 +3,7 @@ import { Row, Modal, ModalBody, ModalHeader } from "components/Containers"
 import styled from "styled-components"
 import { Box, Button, Dropdown } from "./UIElements"
 import { getUrl, setUrl, httpget, httppost } from "../backend"
+import { dark, light, darkest, text, blue, grey } from "theme/Colors"
 import { useFleet } from "../mission/useFleet"
 import { ReactComponent as RawUAV } from "icons/uav.svg"
 import { ReactComponent as RawUAVbw } from "icons/uav-bw.svg"
@@ -10,23 +11,39 @@ import { ReactComponent as RawUAVbw } from "icons/uav-bw.svg"
 const Modes = ["Manual", "Auto", "Loiter", "RTL", "Takeoff", "Land", "Circle", "Stabilize"]
 
 const NavContainer = styled.div`
-	background: #FFFFFF;
-	border-bottom: 2px solid #E2E8F0;
+	background: ${dark};
+	border-bottom: 1px solid ${darkest};
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	height: 3.5rem;
-	padding: 0 1.5rem;
-	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+	padding: 0 1.25rem;
+`
+
+/* Wordmark, not an image. An <img> here is one more asset to ship, and at
+ * this size a set-in wordmark is sharper on every display. */
+const Brand = styled.div`
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	min-width: 14rem;
+`
+
+const Mark = styled.svg`
+	width: 1.4rem;
+	height: 1.4rem;
+	flex: none;
+	color: ${blue};
 `
 
 const Logo = styled.h3`
 	margin: 0;
 	font-size: 0.95rem;
 	font-weight: 700;
-	letter-spacing: 0.08em;
-	color: #2563EB;
+	letter-spacing: 0.14em;
+	color: ${text};
 	text-transform: uppercase;
+	white-space: nowrap;
 `
 
 const NavCenter = styled.div`
@@ -43,17 +60,18 @@ const NavLinks = styled.nav`
 
 const StyledLink = styled.a`
 	text-decoration: none;
-	color: #64748B;
-	font-size: 0.8rem;
+	color: ${grey};
+	font-size: 0.78rem;
 	font-weight: 600;
-	letter-spacing: 0.03em;
+	letter-spacing: 0.06em;
 	text-transform: uppercase;
-	transition: all 0.2s ease;
-	position: relative;
-	padding: 0.5rem 0;
+	transition: color 0.15s ease;
+	padding: 0.45rem 0.75rem;
+	border-radius: 5px;
 
 	&:hover {
-		color: #2563EB;
+		color: ${text};
+		background: ${light};
 	}
 `
 
@@ -125,11 +143,13 @@ const StatusBadge = styled.div`
 	font-weight: 700;
 	letter-spacing: 0.03em;
 	background: ${props =>
-		props.unknown ? '#FEF3C7' : props.armed ? '#FEE2E2' : '#F1F5F9'};
+		props.unknown ? 'rgba(255,180,84,0.12)'
+			: props.armed ? 'rgba(255,107,107,0.14)' : 'rgba(138,148,166,0.10)'};
 	color: ${props =>
-		props.unknown ? '#B45309' : props.armed ? '#B91C1C' : '#64748B'};
+		props.unknown ? '#FFB454' : props.armed ? '#FF6B6B' : grey};
 	border: 1px solid ${props =>
-		props.unknown ? '#FDE68A' : props.armed ? '#FECACA' : '#E2E8F0'};
+		props.unknown ? 'rgba(255,180,84,0.45)'
+			: props.armed ? 'rgba(255,107,107,0.5)' : 'rgba(138,148,166,0.28)'};
 	white-space: nowrap;
 `
 
@@ -160,12 +180,12 @@ const UAVbw = styled(RawUAVbw)`
 `
 
 const SettingsButton = styled.button`
-	background: white;
-	border: 1px solid #E2E8F0;
+	background: ${light};
+	border: 1px solid ${darkest};
 	border-radius: 6px;
 	padding: 0.45rem 0.9rem;
 	cursor: pointer;
-	color: #2563EB;
+	color: ${text};
 	font-size: 0.75rem;
 	font-weight: 600;
 	letter-spacing: 0.03em;
@@ -176,9 +196,8 @@ const SettingsButton = styled.button`
 	gap: 0.4rem;
 
 	&:hover {
-		background: #F8FAFC;
-		border-color: #CBD5E1;
-		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+		background: ${darkest};
+		border-color: ${grey};
 	}
 
 	&:active {
@@ -207,7 +226,7 @@ const ModalContent = styled.div`
 const ModalLabel = styled.div`
 	font-size: 0.875rem;
 	font-weight: 600;
-	color: #6F879E;
+	color: ${grey};
 	letter-spacing: 0.05em;
 	text-transform: uppercase;
 	margin-bottom: 0.5rem;
@@ -309,7 +328,18 @@ const Header = ({ Amode = "", setAmode = () => {} }) => {
 
 	return (
 		<NavContainer>
-			<Logo>Drikr Ground Station</Logo>
+			<Brand>
+				<Mark viewBox="0 0 24 24" fill="none" stroke="currentColor"
+					strokeWidth="1.8" strokeLinecap="round">
+					<circle cx="12" cy="12" r="2.6" />
+					<path d="M10.2 10.2 5.6 5.6M13.8 10.2l4.6-4.6M10.2 13.8l-4.6 4.6M13.8 13.8l4.6 4.6" />
+					<circle cx="4.4" cy="4.4" r="2.2" />
+					<circle cx="19.6" cy="4.4" r="2.2" />
+					<circle cx="4.4" cy="19.6" r="2.2" />
+					<circle cx="19.6" cy="19.6" r="2.2" />
+				</Mark>
+				<Logo>Drikr Ground Station</Logo>
+			</Brand>
 			<NavCenter>
 				<NavLinks>
 					<StyledLink href="/">Flight Data</StyledLink>

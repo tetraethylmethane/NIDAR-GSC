@@ -10,13 +10,16 @@
  */
 import styled from "styled-components"
 import { DELIVERY_LABEL, droneColor, fixStyle } from "./MissionLayers"
+import { dark, darkest, text } from "theme/Colors"
 
 const Panel = styled.div`
 	font-family: monospace;
 	font-size: 0.82em;
-	background: rgba(20, 20, 24, 0.92);
-	color: #e6e6e6;
-	padding: 0.6em 0.8em;
+	background: ${dark};
+	color: ${text};
+	border: 1px solid ${darkest};
+	border-radius: 8px;
+	padding: 0.8em 0.9em;
 	display: flex;
 	flex-direction: column;
 	gap: 0.5em;
