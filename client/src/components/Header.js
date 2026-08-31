@@ -20,8 +20,6 @@ const NavContainer = styled.div`
 	padding: 0 1.25rem;
 `
 
-/* Wordmark, not an image. An <img> here is one more asset to ship, and at
- * this size a set-in wordmark is sharper on every display. */
 const Brand = styled.div`
 	display: flex;
 	align-items: center;
@@ -29,11 +27,19 @@ const Brand = styled.div`
 	min-width: 14rem;
 `
 
-const Mark = styled.svg`
+/* The Drikr glyph, lifted from the brand lockup. It is drawn as a CSS mask
+ * rather than a plain <img> so it takes the interface accent colour, the way
+ * the hand-drawn mark it replaces did -- an <img> would nail the glyph to
+ * black and disappear against this console. The asset is the alpha channel
+ * only: 8 kB against the 920 kB full-colour lockup, which matters on a field
+ * laptop loading this over a local link. */
+const Mark = styled.span`
 	width: 1.4rem;
 	height: 1.4rem;
 	flex: none;
-	color: ${blue};
+	background-color: ${blue};
+	-webkit-mask: url("/drikr-mark.png") no-repeat center / contain;
+	mask: url("/drikr-mark.png") no-repeat center / contain;
 `
 
 const Logo = styled.h3`
@@ -329,15 +335,7 @@ const Header = ({ Amode = "", setAmode = () => {} }) => {
 	return (
 		<NavContainer>
 			<Brand>
-				<Mark viewBox="0 0 24 24" fill="none" stroke="currentColor"
-					strokeWidth="1.8" strokeLinecap="round">
-					<circle cx="12" cy="12" r="2.6" />
-					<path d="M10.2 10.2 5.6 5.6M13.8 10.2l4.6-4.6M10.2 13.8l-4.6 4.6M13.8 13.8l4.6 4.6" />
-					<circle cx="4.4" cy="4.4" r="2.2" />
-					<circle cx="19.6" cy="4.4" r="2.2" />
-					<circle cx="4.4" cy="19.6" r="2.2" />
-					<circle cx="19.6" cy="19.6" r="2.2" />
-				</Mark>
+				<Mark role="img" aria-label="Drikr" />
 				<Logo>Drikr Ground Station</Logo>
 			</Brand>
 			<NavCenter>
