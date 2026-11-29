@@ -38,8 +38,8 @@ const Mark = styled.span`
 	height: 1.4rem;
 	flex: none;
 	background-color: ${blue};
-	-webkit-mask: url("/drikr-mark.png") no-repeat center / contain;
-	mask: url("/drikr-mark.png") no-repeat center / contain;
+	-webkit-mask: url("${process.env.PUBLIC_URL}/drikr-mark.png") no-repeat center / contain;
+	mask: url("${process.env.PUBLIC_URL}/drikr-mark.png") no-repeat center / contain;
 `
 
 const Logo = styled.h3`

@@ -14,6 +14,24 @@ cd server && MISSION_MODE=1 python -m pytest mission_tests -q   # 86 tests
 python scripts/sim_mission.py --speed 8                         # 3 drones, no aircraft
 ```
 
+## Hosted demo
+
+**https://tetraethylmethane.github.io/NIDAR-GSC/** — the client playing back
+three real ArduCopter SITL autopilots flying the planner's mission
+(`client/src/replay`, regenerated with `scripts/make_replay.py` from the
+RescueSwarm repo's `simulations/recordings/`). Play, pause, seek and 1×/4×/16×
+are in the bar at the bottom. The recording carries flight data only, so the
+demo shows no survivors, no deliveries, no video and no RTK.
+
+**Live…** points the same page at a running backend. Browsers allow an https
+page to reach `http://127.0.0.1:5000` (backend on your own machine) but block
+plain-http LAN addresses, so for the mission laptop or a backend on another
+machine, serve the client locally as below. **Back to replay** returns.
+
+This is a separate build (`.github/workflows/pages.yml`, `REACT_APP_REPLAY=1`).
+It is the only build with an online tile server, set in the workflow, not in
+`client/src`. The mission build is unchanged.
+
 ## What it does
 
 | Rule 8.14 requires | Where |

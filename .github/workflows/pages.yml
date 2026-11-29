@@ -1,0 +1,70 @@
+# Hosted demo of the ground station on GitHub Pages.
+#
+# This is NOT the mission build. It is the same client built with
+# REACT_APP_REPLAY=1, which plays back three real ArduCopter SITL autopilots
+# (client/src/replay, made by scripts/make_replay.py) instead of polling a
+# backend. It is the only build allowed an online tile server, and that URL
+# lives here in the build environment, never in client/src, so
+# check-no-network.sh still guards the mission source.
+#
+# The page can also be pointed at a running backend ("Live..." in the replay
+# bar, or ?backend=http://127.0.0.1:5000).
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'client/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - name: Install
+        working-directory: client
+        run: npm ci --no-audit --no-fund
+      - name: Replay tests
+        working-directory: client
+        run: CI=true npx react-scripts test --watchAll=false src/replay
+      - name: Build (replay)
+        working-directory: client
+        env:
+          CI: 'false'   # the inherited code carries lint warnings; CI=true makes them fatal
+          REACT_APP_REPLAY: '1'
+          PUBLIC_URL: /${{ github.event.repository.name }}
+          REACT_APP_TILE_URL: https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}
+        run: |
+          npm run build
+          # Pages has no rewrites: serve the app for deep links like /flight-data.
+          cp build/index.html build/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: client/build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

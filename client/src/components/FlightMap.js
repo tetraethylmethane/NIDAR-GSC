@@ -14,6 +14,14 @@ import RotatedMarker from "./RotatedMarker.js"
 import { Box, Button } from "components/UIElements"
 import { red } from "theme/Colors"
 
+/* Map tiles. The mission build always uses the local cache (rule 8.4; see
+ * setOfflineTiles below). Only the hosted replay build -- REACT_APP_REPLAY=1,
+ * never flown -- may name a tile server, and it does so from the build
+ * environment, not from source. */
+const TILE_URL =
+	(process.env.REACT_APP_REPLAY === "1" && process.env.REACT_APP_TILE_URL) ||
+	"/map/{z}/{x}/{y}.png"
+
 // v is onChange value, value is validated value (i.e. your data because to have been set it must have been validated), set is setter
 const signedFloatValidation = (v, value, set) => {
 	if (!Number.isNaN(Number(v)) && v.length > 0) {
@@ -105,7 +113,7 @@ const FlightPlanMap = props => {
 				iconSize: [25, 41],
 				iconAnchor: [12, 41],
 				popupAnchor: [1, -34],
-				shadowUrl: "../assets/marker-shadow.png",
+				shadowUrl: process.env.PUBLIC_URL + "/assets/marker-shadow.png",
 				shadowSize: [41, 41],
 				tooltipAnchor: [16, -28],
 				shadowAnchor: [12, 41],
@@ -115,7 +123,7 @@ const FlightPlanMap = props => {
 			options: {
 				iconSize: [20, 20],
                 iconAnchor: [10, 10],
-				iconUrl: "../assets/icon-transparent.svg",
+				iconUrl: process.env.PUBLIC_URL + "/assets/icon-transparent.svg",
 				popupAnchor: [0, 0],
 				tooltipAnchor: [0, 0],
 			},
@@ -124,7 +132,7 @@ const FlightPlanMap = props => {
 			options: {
 				iconSize: [50, 82],
 				iconAnchor: [25, 82],
-				shadowUrl: "../assets/marker-shadow.png",
+				shadowUrl: process.env.PUBLIC_URL + "/assets/marker-shadow.png",
 				shadowSize: [82, 82],
 				shadowAnchor: [25, 82]
 			}
@@ -136,28 +144,28 @@ const FlightPlanMap = props => {
 			}
 		})
 		setIcons({
-			flightBoundary: new NoIcon(),  // MarkerIcon({ iconUrl: "../assets/icon-flightBoundary.png" })
-			airdropBoundary: new NoIcon(),  // MarkerIcon({ iconUrl: "../assets/icon-airdropBoundary.png" })
-			home: new MarkerIcon({ iconUrl: "../assets/icon-home.png" }),
-			unlim: new MarkerIcon({ iconUrl: "../assets/icon-unlim.png" }),
-			turn: new MarkerIcon({ iconUrl: "../assets/icon-turn.png" }),
-			time: new MarkerIcon({ iconUrl: "../assets/icon-time.png" }),
-			path: new MarkerIcon({ iconUrl: "../assets/icon-path.png" }),
-			jump: new MarkerIcon({ iconUrl: "../assets/icon-jump.png" }),
-			highlightMarker_home: new MarkerIcon({iconUrl: "../assets/icon-highlight-waypt.png"}),
-			highlightMarker_unlim: new MarkerIcon({iconUrl: "../assets/icon-highlight-unlim.png"}),
-			highlightMarker_turn: new MarkerIcon({iconUrl: "../assets/icon-highlight-turn.png"}),
-			highlightMarker_time: new MarkerIcon({iconUrl: "../assets/icon-highlight-time.png"}),
-			highlightMarker_path: new MarkerIcon({iconUrl: "../assets/icon-highlight-waypt.png"}),
-			highlightMarker_jump: new MarkerIcon({iconUrl: "../assets/icon-highlight-waypt.png"}),
-			uav: new VehicleIcon({ iconUrl: "../assets/uav.svg" }),
-			uavDirection: new DirectionPointerIcon({ iconUrl: "../assets/pointer.svg" }),
-			uavDirectionOutline: new DirectionPointerIcon({ iconUrl: "../assets/pointer-outline.svg" }),
-			water: new VehicleIcon({ iconUrl: "../assets/water-drop.svg" }),
+			flightBoundary: new NoIcon(),  // MarkerIcon({ iconUrl: process.env.PUBLIC_URL + "/assets/icon-flightBoundary.png" })
+			airdropBoundary: new NoIcon(),  // MarkerIcon({ iconUrl: process.env.PUBLIC_URL + "/assets/icon-airdropBoundary.png" })
+			home: new MarkerIcon({ iconUrl: process.env.PUBLIC_URL + "/assets/icon-home.png" }),
+			unlim: new MarkerIcon({ iconUrl: process.env.PUBLIC_URL + "/assets/icon-unlim.png" }),
+			turn: new MarkerIcon({ iconUrl: process.env.PUBLIC_URL + "/assets/icon-turn.png" }),
+			time: new MarkerIcon({ iconUrl: process.env.PUBLIC_URL + "/assets/icon-time.png" }),
+			path: new MarkerIcon({ iconUrl: process.env.PUBLIC_URL + "/assets/icon-path.png" }),
+			jump: new MarkerIcon({ iconUrl: process.env.PUBLIC_URL + "/assets/icon-jump.png" }),
+			highlightMarker_home: new MarkerIcon({iconUrl: process.env.PUBLIC_URL + "/assets/icon-highlight-waypt.png"}),
+			highlightMarker_unlim: new MarkerIcon({iconUrl: process.env.PUBLIC_URL + "/assets/icon-highlight-unlim.png"}),
+			highlightMarker_turn: new MarkerIcon({iconUrl: process.env.PUBLIC_URL + "/assets/icon-highlight-turn.png"}),
+			highlightMarker_time: new MarkerIcon({iconUrl: process.env.PUBLIC_URL + "/assets/icon-highlight-time.png"}),
+			highlightMarker_path: new MarkerIcon({iconUrl: process.env.PUBLIC_URL + "/assets/icon-highlight-waypt.png"}),
+			highlightMarker_jump: new MarkerIcon({iconUrl: process.env.PUBLIC_URL + "/assets/icon-highlight-waypt.png"}),
+			uav: new VehicleIcon({ iconUrl: process.env.PUBLIC_URL + "/assets/uav.svg" }),
+			uavDirection: new DirectionPointerIcon({ iconUrl: process.env.PUBLIC_URL + "/assets/pointer.svg" }),
+			uavDirectionOutline: new DirectionPointerIcon({ iconUrl: process.env.PUBLIC_URL + "/assets/pointer-outline.svg" }),
+			water: new VehicleIcon({ iconUrl: process.env.PUBLIC_URL + "/assets/water-drop.svg" }),
 		})
 
 		window.addEventListener("offline", () => {
-			tileRef.current.setUrl("/map/{z}/{x}/{y}.png")
+			tileRef.current.setUrl(TILE_URL)
 		})
 
 		setOfflineTiles()
@@ -204,7 +212,7 @@ const FlightPlanMap = props => {
 	// DO NOT reintroduce an online tile source. See ../../MISSION.md.
 	const setOfflineTiles = () => {
 		try {
-			tileRef.current.setUrl("/map/{z}/{x}/{y}.png")
+			tileRef.current.setUrl(TILE_URL)
 		} catch {}
 	}
 
@@ -557,7 +565,7 @@ const FlightPlanMap = props => {
 			>
 				<TileLayer
 					attribution="Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community"
-					url={"/map/{z}/{x}/{y}.png"}
+					url={TILE_URL}
 					ref={tileRef}
 					maxNativeZoom={18}
 					maxZoom={22}

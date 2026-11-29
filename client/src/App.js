@@ -6,10 +6,17 @@ import "bootstrap/dist/css/bootstrap.min.css"
 import { darker, text } from "./theme/Colors"
 import { BrowserRouter as Router, Switch, Route, Redirect } from "react-router-dom"
 import { Header } from "./components/Header.js"
+import ReplayBar from "./replay/ReplayBar"
+import { isReplay } from "./replay"
+import { getUrl } from "./backend"
+
+/* The hosted demo shows its playback bar; a mission build shows it only if
+ * someone deliberately selects "replay" in Settings. */
+const showReplayBar = process.env.REACT_APP_REPLAY === "1" || isReplay(getUrl())
 
 const App = () => {
 	return (
-		<Router>
+		<Router basename={process.env.PUBLIC_URL || "/"}>
 			<div
 				style={{
 					background: darker,
@@ -34,6 +41,7 @@ const App = () => {
 						<Redirect to="/flight-data" />
 					</Route>
 				</Switch>
+				{showReplayBar && <ReplayBar />}
 			</div>
 		</Router>
 	)

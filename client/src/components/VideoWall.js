@@ -13,6 +13,8 @@
 import { useEffect, useRef, useState } from "react"
 import styled from "styled-components"
 import { darkest } from "theme/Colors"
+import { getUrl } from "../backend"
+import { isReplay } from "../replay"
 
 const Wall = styled.div`
 	display: grid;
@@ -77,6 +79,13 @@ const DroneFeed = ({ droneId, host }) => {
 	const [state, setState] = useState("connecting")
 
 	useEffect(() => {
+		/* The SITL recording has no camera. Say so, rather than retrying a
+		 * MediaMTX that does not exist every 2 s and reading OFFLINE. */
+		if (isReplay(getUrl())) {
+			setState("replay · no video")
+			return undefined
+		}
+
 		let pc = null
 		let retry = null
 		let dead = false
