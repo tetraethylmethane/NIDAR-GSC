@@ -35,12 +35,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: npm
-          cache-dependency-path: client/package-lock.json
+          node-version: '18'   # as mission-build.yml
       - name: Install
         working-directory: client
-        run: npm ci --no-audit --no-fund
+        run: npm install --legacy-peer-deps --no-audit --no-fund   # as mission-build.yml
       - name: Replay tests
         working-directory: client
         run: CI=true npx react-scripts test --watchAll=false src/replay
